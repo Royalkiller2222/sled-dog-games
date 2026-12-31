@@ -1,2 +1,0 @@
-// three.js, pinned. MIT licence, https://threejs.org
-export * from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js';

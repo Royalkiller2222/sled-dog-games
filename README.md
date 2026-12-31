@@ -1,26 +1,41 @@
 # Sled Dog Games
 
-The studio page for Sled Dog Games. Plain HTML and CSS, no build step.
+The studio site for Sled Dog Games. Plain HTML, CSS and JavaScript, no build step.
 
-- `index.html` is the whole page.
-- `assets/` holds the logo animation, the gameplay clips, the fonts and their licenses.
+- `index.html` is the home page: the splash, then the games, newest first and biggest first.
+- `zombies.html` is how the zombie game plays, plus the credits for its footage.
+- `style.css` and `sky.js` (the pixel stars) are shared by both pages.
+- `assets/` holds the clips, stills, soundtrack, fonts and their licenses.
 - `.nojekyll` tells GitHub Pages to serve the files as they are.
+
+To look at it on your own computer, run `python3 -m http.server` in this folder and open `http://localhost:8000`. Opening the file directly will not work, because browsers block script modules loaded from disk.
+
+## The splash
+
+`splash/` is Eyeshine, the scene at the top of the home page. It is drawn live in 3D, not played from a video.
+
+- `scene.js` is the scene itself. Its `CUE` list holds every beat in seconds.
+- `shapes.js` sculpts the dogs and the figure, `worker.js` does that off the main thread, and `dog.js`, `props.js` and `letters.js` hold the coats, the trail and the hand-cut name.
+- `stage.js` draws it small, limits it to 20 colours and scales it up with sharp pixels.
+- `eyeshine.js` puts it on the page. Browsers that cannot run it, or visitors who ask for less motion, get a still.
+- `vendor/` is three.js 0.180.0 (MIT license, included).
+
+## The startup video
+
+The same scene, exported for the game's startup with sound. The files are not kept in the repository. To make them again:
+
+```
+pip install numpy scipy
+python tools/eyeshine-sound.py out/     # the soundtrack, plus one file per part
+node tools/eyeshine-video.js out/       # needs playwright and ffmpeg
+```
+
+The cue times in `tools/eyeshine-sound.py` match `CUE` in `splash/scene.js`. Change them together.
 
 ## Publishing on GitHub Pages
 
-1. Push this folder to a GitHub repository (the files go in the repository root).
-2. In the repository, open Settings, then Pages.
-3. Under "Build and deployment", pick "Deploy from a branch", branch `main`, folder `/ (root)`, and save.
-4. The page goes live a minute or two later at the address that Pages shows.
+1. In the repository, open Settings, then Pages.
+2. Under "Build and deployment", pick "Deploy from a branch", branch `main`, folder `/ (root)`, and save.
+3. The page goes live a minute or two later at the address that Pages shows.
 
-Once the address is known, change the `og:image` line near the top of `index.html` to the full address of `assets/sled-dog-games-card.png` so link previews show the logo card.
-
-## Splash screen options
-
-`splash-options/` holds five candidates to replace the logo animation. The main page does not use them yet.
-
-- `splash-options/index.html` plays all five side by side. Open it through a local server (`python3 -m http.server`, then `/splash-options/`), because browsers block script modules opened straight from disk.
-- Each splash is one file, `js/s1-eyeshine.js` to `js/s5-hard-pull.js`, and draws any moment from its time in seconds, so it can be replayed, scrubbed or exported to video.
-- They share the dog (`js/dog.js`), the hand-cut lettering (`js/letters.js`), the sled and figures (`js/props.js`) and the player (`js/stage.js`). three.js loads from a CDN, pinned in `js/three.js`.
-
-Once one is picked, move it into the main page and delete the rest of the folder.
+If that address changes, update the `og:image` lines near the top of both pages so link previews keep working.
