@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sled Dog splash screens</title>
+<meta name="claude:search" content="Five animated splash screen options for the game studio Sled Dog Games, played side by side so one can be picked: Eyeshine, Musher's view, The shake, Tracks and Hard pull. Tap an option to run it on the big stage, scrub or replay it, and compare how long each takes to show the name. Dark page with 3D sled dogs, snow and hand-cut lettering. Also: logo animation, studio intro, startup screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Five splash screen options for Sled Dog Games, playable side by side.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap">
+<style>
+  :root { --night: #0b0c0f; --paper: #ece4d2; --dim: #aaa496; --line: #2b2d32; --red: #e4572e; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--night); color: var(--paper); color-scheme: dark; font: 16px/1.5 Barlow, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .pick b, .bar span { font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 700; line-height: 1.05; margin: 0; }
+  p { margin: 0; max-width: 66ch; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  .wrap { width: min(1320px, 100% - 32px); margin-inline: auto; }
+
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding: 22px 0 16px; }
+  h1 { font-size: clamp(32px, 4.4vw, 46px); }
+  header p { color: var(--dim); }
+
+  .show { display: grid; gap: 0; }
+  .screen { position: sticky; top: 0; z-index: 2; background: var(--night); }
+  .stage { position: relative; aspect-ratio: 16 / 9; background: #000 center / cover no-repeat; overflow: hidden; }
+  .stage canvas, .stage video, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .stage canvas { opacity: 0; } .stage.live canvas { opacity: 1; }
+  .stage:fullscreen { aspect-ratio: auto; width: 100vw; height: 100vh; }
+  .wait { position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; background: var(--night); font-size: 14px; } .live .wait { display: none; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 8px 0 10px; }
+  .bar button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: none; cursor: pointer; white-space: nowrap; font-weight: 500; }
+  .bar button:hover { border-color: var(--paper); }
+  .bar #again { background: var(--red); border-color: var(--red); color: #120805; } .bar #again:hover { background: #f06a42; }
+  .bar input { flex: 1 1 60px; height: 44px; margin: 0; accent-color: var(--red); cursor: pointer; background: none; }
+  .bar output { font-variant-numeric: tabular-nums; color: var(--dim); min-width: 4.4em; text-align: right; font-size: 15px; }
+
+  .picks { display: grid; margin: 0; padding: 0; list-style: none; align-content: start; }
+  .pick { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; padding: 8px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+  li:last-child .pick { border-bottom: 1px solid var(--line); }
+  .pick img { width: 128px; height: auto; }
+  .pick b { display: block; font-size: 23px; margin-bottom: 3px; }
+  .pick span span { display: block; color: var(--dim); font-size: 15px; line-height: 1.35; }
+  .pick:hover { background: #17191e; }
+  .pick[aria-pressed=true] { background: var(--paper); color: var(--night); } .pick[aria-pressed=true] span span { color: #4b473d; }
+
+  .compare { background: var(--paper); color: var(--night); margin-top: 40px; padding: 40px 0 46px; }
+  h2 { font-size: clamp(28px, 3.4vw, 38px); }
+  .compare .lead { margin: 8px 0 26px; color: #4b473d; }
+  .row { display: grid; gap: 8px 32px; padding: 16px 0; border-top: 2px solid var(--night); }
+  h3 { font-size: 26px; }
+  .time { position: relative; height: 26px; background: #d9cfb9; } .time i { position: absolute; inset: 0 auto 0 0; background: var(--night); } .time i + i { background: var(--red); }
+  .row small { display: block; font-size: 15px; margin-top: 5px; } .row p { max-width: 62ch; }
+  footer { padding: 30px 0 44px; color: var(--dim); }
+
+  @media (min-width: 900px) {
+    .show { grid-template-columns: minmax(0, 1fr) minmax(0, 390px); gap: 24px; align-items: start; }
+    .row { grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; padding: 18px 0; }
+  }
+  @media (max-width: 899px) { .screen { margin-inline: -16px; } .bar { padding-inline: 16px; } }
+  @media (max-width: 480px) { .pick { grid-template-columns: 104px minmax(0, 1fr); } .pick img { width: 104px; } .bar { flex-wrap: wrap; row-gap: 0; } .bar input { order: 5; flex-basis: 100%; height: 38px; } .bar output { display: none; } .bar button { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Five new splash screens</h1><p>Tap one to play it. Each runs once, then holds on the name.</p></header>
+  <main class="show">
+    <section class="screen" aria-label="Player">
+      <div class="stage" id="stage"><img id="still" alt=""><canvas id="view" role="img" aria-label="Splash screen animation"></canvas><div class="wait" id="wait" role="status">Loading</div></div>
+      <div class="bar"><button id="again" type="button">Play again</button><button id="pause" type="button">Pause</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position"><output id="clock" for="seek"></output><button id="full" type="button" hidden>Full screen</button></div>
+    </section>
+    <ul class="picks" id="picks"></ul>
+  </main>
+</div>
+<section class="compare"><div class="wrap">
+  <h2>How soon you can read the name</h2>
+  <p class="lead">Red is the wait until the whole name has been readable on screen. Black is the rest of the action.</p>
+  <div id="rows"></div>
+</div></section>
+<footer class="wrap"><p>All five are drawn live, not played from video. The dogs, the snow and the lettering were made for this, so there is no stock art and the name is not a font. None of them has sound yet.</p></footer>
+
+<script type="module">
+import { Stage } from './js/stage.js';
+
+// read = seconds until the full name can be read, done = seconds until the action is over.
+const ITEMS = [
+  { id: 'eyeshine', file: 's1-eyeshine', still: '1-eyeshine', name: 'Eyeshine', line: 'Eyes in the dark. It is only the dogs. Then someone is standing on the empty sled.', read: 1.8, done: 6.1, note: 'Closest to the game: dark, lit by one lamp, a scare with a joke in it. The end frame is the darkest of the five, so it wants a dark page around it.' },
+  { id: 'musher', file: 's2-musher', still: '2-musher', name: "Musher's view", line: 'You are driving. You clip the trail sign and carry it for the rest of the ride.', read: 1.9, done: 3.6, note: 'The most energy, and the ride never stops, so it stays alive as a page header. It is also the busiest picture to put anything next to.' },
+  { id: 'shake', file: 's3-shake', still: '3-shake', name: 'The shake', line: 'The lead dog has had enough of the snow. A paw wipes the lens and the name stays.', read: 3.6, done: 3.9, note: 'Gives the studio a face that could go on a sticker. The name takes over three seconds to show up, and it is the heaviest one for an old phone to run.' },
+  { id: 'tracks', file: 's4-tracks', still: '4-tracks', name: 'Tracks', line: 'From above, a team writes the name in one line. Then something follows, dragging a foot.', read: 4.0, done: 8.4, note: 'The quiet one. It needs a few patient seconds for the joke to land, so it suits a website better than a screen people see every time they launch the game.' },
+  { id: 'hard-pull', file: 's5-hard-pull', still: '5-hard-pull', name: 'Hard pull', line: 'The rope snaps tight, the dogs dig in, and the name gets hauled into frame.', read: 2.9, done: 3.6, note: 'Short, clear at any size, and the look would carry straight onto a shirt or a poster. It looks the least like the game itself.' },
+];
+const $ = (id) => document.getElementById(id), box = $('stage'), canvas = $('view'), seek = $('seek'), LONGEST = 8.4;
+
+$('picks').innerHTML = ITEMS.map((s, i) => `<li><button class="pick" type="button" aria-pressed="false" data-i="${i}"><img src="stills/${s.still}.jpg" alt="" width="128" height="72"><span><b>${i + 1} ${s.name}</b><span>${s.line}</span></span></button></li>`).join('');
+$('rows').innerHTML = ITEMS.map((s, i) => `<div class="row"><h3>${i + 1} ${s.name}</h3><div><div class="time"><i style="width:${s.done / LONGEST * 100}%"></i><i style="width:${s.read / LONGEST * 100}%"></i></div><small>Readable at ${s.read.toFixed(1)} seconds, finished at ${s.done.toFixed(1)}</small></div><p>${s.note}</p></div>`).join('');
+
+let stage, now, splash, cur = -1, t = 0, last = 0, playing = false, visible = true, raf = 0, turn = 0, skip = false;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const paint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+
+function fit() { if (!stage) return; const w = Math.min(1920, Math.round(box.clientWidth * Math.min(devicePixelRatio || 1, 3))); stage.fit(w, Math.round(w * 9 / 16)); if (now && !playing) now.frame(t); }
+function label() { $('pause').textContent = playing ? 'Pause' : 'Play'; }
+function show() { seek.value = Math.min(t, splash.hold); $('clock').textContent = t >= splash.hold ? 'Holding' : `${t.toFixed(1)} s`; }
+function tick(ms) {
+  raf = requestAnimationFrame(tick);
+  const dt = Math.min(.1, (ms - last) / 1000 || 0);
+  if (!now || !playing || !visible) { last = ms; return; }
+  if (t > splash.hold + 1 && (skip = !skip)) return;              // half rate while it only idles
+  last = ms; t += dt; now.frame(t); show();
+}
+// No WebGL: play the recorded version instead.
+function useVideo(s) {
+  box.querySelector('video')?.remove(); const v = document.createElement('video');
+  Object.assign(v, { src: `video/${s.still}.mp4`, muted: true, playsInline: true, controls: true, autoplay: !calm.matches });
+  v.onerror = () => { v.remove(); $('wait').textContent = 'This browser cannot play it live'; };
+  v.oncanplay = () => $('wait').remove(); box.append(v); document.querySelector('.bar').hidden = true;
+}
+async function open(i, play = !calm.matches) {
+  const s = ITEMS[i], me = ++turn; cur = i; playing = false; t = 0;
+  document.querySelectorAll('.pick').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('still').src = `stills/${s.still}.jpg`; $('still').alt = `${s.name}, final frame`; canvas.setAttribute('aria-label', `${s.name}: ${s.line}`);
+  box.classList.remove('live'); $('wait').textContent = `Loading ${s.name}`;
+  try { history.replaceState(null, '', '#' + s.id); } catch {}
+  try {
+    const mod = (await import(`./js/${s.file}.js`)).default; await paint(); if (me !== turn) return;
+    now?.dispose(); now = null;
+    if (!stage) { stage = new Stage(canvas); stage.quality = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4 ? .55 : 1; }
+    fit(); const made = mod.create(stage); splash = mod; seek.max = mod.hold; made.frame(play ? 0 : mod.still); await paint(); if (me !== turn) { made.dispose(); return; }
+    now = made; t = play ? 0 : mod.still; playing = play; box.classList.add('live'); label(); show();
+  } catch (e) { console.error(e); if (me === turn) useVideo(s); }
+}
+$('picks').addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b) open(+b.dataset.i, true); });
+$('again').addEventListener('click', () => { if (!now) return; t = 0; playing = true; label(); });
+$('pause').addEventListener('click', () => { if (!now) return; if (!playing && calm.matches && t >= splash.hold) t = 0; playing = !playing; label(); });
+seek.addEventListener('input', () => { if (!now) return; playing = false; t = +seek.value; now.frame(t); label(); $('clock').textContent = `${t.toFixed(1)} s`; });
+if (document.fullscreenEnabled) { $('full').hidden = false; $('full').addEventListener('click', () => box.requestFullscreen().then(() => { if (now) { t = 0; playing = true; label(); } }).catch(() => { $('full').hidden = true; })); }
+document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+addEventListener('keydown', (e) => { if (e.target.matches('input,button') && e.key === ' ') return; if (e.key >= '1' && e.key <= '5') open(+e.key - 1, true); else if (e.key === ' ') { e.preventDefault(); $('pause').click(); } });
+addEventListener('hashchange', () => { const i = ITEMS.findIndex((s) => '#' + s.id === location.hash); if (i >= 0 && i !== cur) open(i); });
+const size = new ResizeObserver(fit); size.observe(box);
+const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); seen.observe(box);
+raf = requestAnimationFrame(tick);
+open(Math.max(0, ITEMS.findIndex((s) => '#' + s.id === location.hash)));
+window.player = { open, get state() { return { cur, t, playing, live: box.classList.contains('live') }; } };
+</script>
+</body>
+</html>
