@@ -8,7 +8,7 @@ export async function mount(box, { button, sound } = {}) {
   const canvas = box.querySelector('canvas');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, light = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
   const stage = new Stage(canvas, { quality: light ? 0 : 1, dissolve: .15 }), scene = makeScene(stage, await loadModels(light ? 0 : 1));
-  let t = calm ? STILL : 0, playing = !calm, inView = true, last = 0, odd = false, look = null, audio = null;
+  let t = calm ? STILL : 0, playing = !calm, inView = true, last = 0, odd = false, pace = 0, look = null, audio = null;
 
   const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; stage.size(w, h, Math.min(devicePixelRatio || 1, 3)); scene.frameFor(w / h); scene.draw(t, { look }); };
   fit(); await stage.renderer.compileAsync(scene.scene, scene.cam); fit(); box.classList.add('ready');
@@ -16,10 +16,11 @@ export async function mount(box, { button, sound } = {}) {
   const heard = () => audio && !audio.paused;
   const label = () => { button.textContent = heard() ? 'Stop the sound' : 'Play it with sound'; };
   function tick(now) {
-    requestAnimationFrame(tick); const dt = Math.min(.1, (now - last) / 1000 || 0);
+    requestAnimationFrame(tick); const dt = Math.min(.25, (now - last) / 1000 || 0);
     if (!playing || !inView) { last = now; return; }
     if (t > CUE.end + 1 && (odd = !odd)) return;                       // half rate once it is only idling
-    last = now; t += dt; if (heard() && Math.abs(audio.currentTime - t) > .06) t = audio.currentTime;
+    if (t > CUE.end + 1 && pace > .1 && !heard()) { playing = false; return; }   // no graphics card: hold the last frame instead of idling
+    last = now; pace += (dt - pace) * .1; t += dt; if (heard() && Math.abs(audio.currentTime - t) > .06) t = audio.currentTime;
     scene.draw(t, { look, dt });
   }
   requestAnimationFrame(tick);
