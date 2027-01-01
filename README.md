@@ -37,7 +37,9 @@ Each game has its own block inside `<div id="stage">` in `index.html`. A clip lo
 
 ## The startup video
 
-The same splash, exported for the game's startup with sound. The files are not kept in the repository. To make them again:
+The same splash, exported for the game's startup with sound. Every sound is a real recording, free to use in a commercial game. `tools/sounds/SOURCES.md` says who recorded each one, and `tools/sounds/score.json` says when and how loud it plays.
+
+The video files are not kept in the repository. To make them again:
 
 ```
 pip install numpy scipy
@@ -45,7 +47,7 @@ python tools/eyeshine-sound.py out/     # the soundtrack, plus one file per part
 node tools/eyeshine-video.js out/       # needs playwright and ffmpeg
 ```
 
-The cue times in `tools/eyeshine-sound.py` match `CUE` in `splash/scene.js`. Change them together.
+The cue times in `tools/eyeshine-sound.py` match `CUE` in `splash/scene.js`, and `PANTS` there holds the moment of each breath in the recording. Change them together.
 
 ## Publishing on GitHub Pages
 

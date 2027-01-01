@@ -11,6 +11,8 @@ import { clamp, lerp, smooth, easeOut, wob } from './noise.js';
 // The script, in seconds. The soundtrack is cut to these same times.
 export const CUE = { eyes: [.30, .62, .86, 1.00, 1.13, 1.21], lamp: 1.62, fail: 3.62, flash: 3.89, dark: 3.99, him: 4.62, blink: 5.55, end: 6.2 };
 export const STILL = 3.2; // the best single frame
+// When the black dog breathes out. These are the breaths of the real dog in the soundtrack, so its jaw and its steam keep time with it.
+const PANTS = [0.15, 0.34, 0.65, 0.91, 1.09, 1.26, 1.5, 1.75, 2.03, 2.28, 2.54, 2.82, 3.07, 3.26, 3.51], panting = (t) => { let s = 0; for (const p of PANTS) { const a = (t - p) / .095; s += Math.exp(-a * a); } return Math.min(1, s); };
 
 export function lampAt(t) {
   let a = t - CUE.lamp; if (a < 0) return 0;
@@ -68,7 +70,7 @@ export function makeScene(stage, models) {
       let yaw = Math.atan2(cam.position.x - c.x, cam.position.z - c.z - .5) + .07 * wob(t * .7, i * 3 + 1), pitch = .05 + .04 * wob(t * .8, i * 3 + 2) - .10 * tall, roll = .03 * wob(t * .5, i), jaw = 0, tongue = 0, earL = 0, earR = 0, shut = pulse(t, [1.36, 2.62, 2.2, 3.1, 1.48, 2.9][i], .16);
       if (i === 0) { const s = pulse(on, .02, .55); pitch += s * .12; earL = earR = -.5 * s; shut = Math.max(shut, s * .75); }                                                            // lead: squints, then stares you down
       if (i === 1) { const k = smooth(.35, .62, on) * (1 - smooth(1.7, 1.95, on)); roll += k * .46; yaw -= k * .08; earR = -.15 * k; }                                                   // rust: tilts its head
-      if (i === 2) { const k = 1 - quiet; jaw = (.45 + .30 * Math.sin(t * 17)) * k; tongue = k; pitch += .03 * Math.sin(t * 17) * k; }                                                   // black: pants, until he shows up
+      if (i === 2) { const k = 1 - quiet, out = panting(t); jaw = (.28 + .46 * out) * k; tongue = k; pitch += (.03 - .06 * out) * k; }                                                   // black: pants, until he shows up
       if (i === 3) yaw += .75 * smooth(-.2, .1, on) * (1 - smooth(.45, .75, on));                                                                                                        // grey: was looking the other way
       if (i === 4) { const k = smooth(.7, .95, on) * (1 - smooth(1.25, 1.5, on)); jaw = k * .9; tongue = k; pitch -= k * .18; shut = Math.max(shut, k * .8); }                              // pied: yawns
       if (i === 5) { const k = pulse(on, .9, .22) + pulse(on, 1.25, .22); earL -= k * .7; yaw += .1 * k; }                                                                                // cream: flicks an ear
@@ -83,8 +85,9 @@ export function makeScene(stage, models) {
       d.head(yaw, pitch, roll); d.mouth(jaw, tongue); d.ears(earL, earR); d.tail(-.05, .10 * Math.sin(t * (i === 2 ? 9 * (1 - quiet) + 1 : 2) + i)); d.blink(shut); d.group.updateMatrixWorld(true);
       d.eyes.forEach((e, s) => { e.material.uniforms.uLit.value = L * .85 + .02; e.getWorldPosition(at); ray.set(0, 0, 1).transformDirection(e.matrixWorld); const facing = smooth(.35, .8, ray.dot(spot2.subVectors(cam.position, at).normalize())); at.addScaledVector(ray, .02); glints.place(i * 2 + s, at, .115, facing * smooth(CUE.eyes[i], CUE.eyes[i] + .11, t) * (1.1 - Math.min(1, L * 1.05)), 1 - shut, s ? .24 : -.24, d.shine[s]); });
 
-      const pant = i === 2 && !quiet, period = pant ? .37 : 1.9 + i * .17, out = pant ? .16 : .55; d.b.jaw.getWorldPosition(at); ray.set(0, 0, 1).transformDirection(d.b.head.matrixWorld);
-      for (let k = 0; k < (pant ? 5 : 2); k++) for (let j = 0; j < (pant ? 1 : 5); j++) { const born = (Math.floor((t + i * .7) / period) - k) * period - i * .7 + j * out / 5, a = t - born; if (a < 0 || a > 1.2) continue; const go = 1 - Math.exp(-a * 2.2); breath.add(at.x + ray.x * (.20 + go * .36) - .20 * a, at.y + ray.y * .1 - .02 + a * .13, at.z + ray.z * (.20 + go * .30), .07 + a * .27, (pant ? .018 : .080) * smooth(0, .25, a) * (1 - smooth(.35, 1.2, a)), born * 3.7 + i); }
+      const pant = i === 2 && !quiet, period = 1.9 + i * .17; d.b.jaw.getWorldPosition(at); ray.set(0, 0, 1).transformDirection(d.b.head.matrixWorld);
+      const puff = (born, thick) => { const a = t - born; if (a < 0 || a > 1.2) return; const go = 1 - Math.exp(-a * 2.2); breath.add(at.x + ray.x * (.20 + go * .36) - .20 * a, at.y + ray.y * .1 - .02 + a * .13, at.z + ray.z * (.20 + go * .30), .07 + a * .27, thick * smooth(0, .25, a) * (1 - smooth(.35, 1.2, a)), born * 3.7 + i); };
+      if (pant) for (const p of PANTS) puff(p, .018); else for (let k = 0; k < 2; k++) for (let j = 0; j < 5; j++) puff((Math.floor((t + i * .7) / period) - k) * period - i * .7 + j * .11, .080);
     });
     breath.end(); breath.points.u.uLamp.value = L; breath.points.u.uNight.value = night;
 
