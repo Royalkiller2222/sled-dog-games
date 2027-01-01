@@ -62,8 +62,8 @@ function frame(now) {
 
   // The streaks become notes, the notes become KeyFall.
   const night = smooth(.44, .66, p.jump); show(layers.keys, night); layers.keys.style.setProperty('--words', smooth(.24, .42, p.keyfall).toFixed(2)); run(reels.keys, p.keyfall, night > 0 && p.keyfall > .05, .09);
-  const playing = p.jump > .04 && p.keyfall < .62 && notes; show(layers.notes, playing ? 1 - smooth(.40, .60, p.keyfall) : 0);
-  if (playing) { notes.size(W, H, small ? 1.25 : Math.min(devicePixelRatio || 1, 1.5)); notes.draw({ t: calm ? 3 : t, jump: calm ? 1 : clamp(p.jump * 1.06), gone: smooth(.10, .34, p.keyfall) }); }
+  const playing = p.jump > .04 && p.keyfall < .34 && notes; show(layers.notes, playing ? 1 - smooth(.18, .33, p.keyfall) : 0);
+  if (playing) { notes.size(W, H, small ? 1.25 : Math.min(devicePixelRatio || 1, 1.5)); notes.draw({ t: calm ? 3 : t, jump: calm ? 1 : clamp(p.jump * 1.06), gone: smooth(.06, .24, p.keyfall) }); }
 }
 if (alive) requestAnimationFrame(frame);
 window.page = { how: () => Object.fromEntries(Object.entries(parts).map(([k, el]) => [k, how(el)])), get scale() { return scale; } };

@@ -33,7 +33,8 @@ a:hover { text-decoration-thickness: 2px; }
 #dogs.still { background: url("assets/eyeshine.png") center / cover; image-rendering: pixelated; }
 #dead::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 42%, transparent 30%, rgb(0 0 0 / .72) 100%), linear-gradient(transparent 45%, rgb(0 0 0 / .78)); }
 #keys { background: #05050f repeating-linear-gradient(#0000 0 3px, rgb(0 0 0 / .34) 3px 4px); }
-#keys::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 0% 100%, rgb(5 5 15 / .94) 30%, rgb(5 5 15 / .55) 55%, transparent 78%); opacity: var(--words, 0); }
+#keys::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 17%; background: linear-gradient(#05050f 52%, transparent); }
+#keys::after { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(120% 90% at 0% 100%, rgb(5 5 15 / .94) 30%, rgb(5 5 15 / .55) 55%, transparent 78%); opacity: var(--words, 0); }
 #flash { background: #dfe9ff; visibility: visible; }
 
 /* Shown once the splash has finished, until you scroll. */
