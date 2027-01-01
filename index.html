@@ -2,110 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sled Dog Games</title>
-<meta name="description" content="Sled Dog Games is an independent game studio. We made Inward and the piano game KeyFall, and we are building a first-person co-op zombie defense game.">
+<meta name="description" content="Sled Dog Games is an independent game studio. A horror game about holding a base against twenty waves of zombies, the sci-fi game Inward, and the piano game KeyFall.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sled Dog Games">
-<meta property="og:description" content="Sled Dog Games is an independent game studio. We made Inward and the piano game KeyFall, and we are building a first-person co-op zombie defense game.">
+<meta property="og:description" content="Sled Dog Games is an independent game studio. A horror game about holding a base against twenty waves of zombies, the sci-fi game Inward, and the piano game KeyFall.">
 <meta property="og:image" content="https://royalkiller2222.github.io/sled-dog-games/assets/eyeshine-card.png">
-<meta name="theme-color" content="#05070f">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="assets/eyeshine-icon.png">
 <link rel="stylesheet" href="style.css">
-<noscript><style>.splash { background: url("assets/eyeshine.png") center / contain no-repeat; image-rendering: pixelated; }</style></noscript>
+<script>document.documentElement.classList.add('live');</script>
 </head>
-<body class="home">
-<canvas id="sky" aria-hidden="true"></canvas>
+<body>
 
-<header class="wrap top">
-  <a class="brand" href="#top">SLED DOG <span>GAMES</span></a>
+<header class="bar">
+  <a class="brand" href="#top">Sled Dog Games</a>
   <nav aria-label="Games">
-    <a href="#inward">Inward</a>
     <a href="#zombies">Zombies</a>
+    <a href="#inward">Inward</a>
     <a href="#keyfall">KeyFall</a>
   </nav>
+  <button id="hear" type="button" hidden>Play the intro with sound</button>
 </header>
 
-<main id="top">
-  <div class="splash" id="splash">
-    <canvas role="img" aria-label="Eyes open in the dark. A headlamp comes on: it is a team of sled dogs in front of the words Sled Dog Games, with an empty sled behind them. The lamp fails, and someone is standing on the sled."></canvas>
+<!-- Everything you see. It stays put while the page scrolls, and page/main.js decides what is on it. -->
+<div id="stage" aria-hidden="true">
+  <div class="layer" id="dogs"><canvas></canvas></div>
+  <div class="layer" id="dead">
+    <video data-from="0" data-to=".34" src="assets/clips/flamethrower.mp4" muted loop playsinline preload="none"></video>
+    <video data-from=".34" data-to=".66" src="assets/clips/sewers.mp4" muted loop playsinline preload="none"></video>
+    <video data-from=".66" data-to="1" src="assets/clips/storm.mp4" muted loop playsinline preload="none"></video>
   </div>
-  <div class="wrap hero">
-    <h1>Sled Dog Games</h1>
-    <p>Independent game studio. Three games so far. The dogs did most of the pulling.</p>
-    <a class="btn" href="#inward">See the games</a>
-    <button class="hear" id="hear" type="button" hidden>Play it with sound</button>
+  <canvas class="layer" id="sky"></canvas>
+  <div class="layer" id="deep"></div>
+  <div class="layer" id="keys">
+    <video data-from=".10" data-to=".58" src="assets/clips/keyfall-rachmaninoff.mp4" poster="assets/clips/keyfall.jpg" muted loop playsinline preload="none"></video>
+    <video data-from=".58" data-to="1" src="assets/clips/keyfall-liszt.mp4" muted loop playsinline preload="none"></video>
   </div>
+  <canvas class="layer" id="notes"></canvas>
+  <div class="layer" id="flash"></div>
+</div>
 
-  <!-- Newest game first. To feature a new one, add it here and move the others down. -->
-  <section class="inward" id="inward">
-    <div class="wide">
-      <h2><svg viewBox="0 0 292.4 102" role="img" aria-label="Inward"><path fill-rule="evenodd" d="M1 100.9L3 1.4L28.7 6.4L26.8 95.9ZM35 95.5L36.7 6.8L57.1 9.6L71.2 51L70.5 13.7L89.3 16.8L87.9 85.5L71.2 89.7L57.1 53.4L57.9 90.7ZM94.7 18L103 82.1L118.2 78.8L122.4 52.6L126.5 75.8L138 71.7L143.6 32.3L132.2 27.9L131.3 53.3L128 36.4L117.1 35L112.6 53.3L112 21.6ZM146.2 69L153.6 30.2L167.4 26.2L178.7 78.9L163.9 75.3L162.5 66.7L157.9 65.3L156.6 72.9ZM158.8 56.4L162 57.2L160.6 42.6ZM182.7 80.5L183.9 21.2L211.6 14.3L225 23.9L225 42.5L214.5 52.5L228.9 89.6L207.3 86.1L200.4 61.1L199.7 84.5ZM200.4 46.3L200.4 32.8L206.6 32.8L207.3 44ZM234.5 90.7L236.1 11L266.5 4.1L285.5 16.7L292.4 47L287.4 80.6L270.2 97.6ZM258.3 71.5L258.3 28.7L263.7 30.1L267.4 41.8L266.5 63.9L262.8 71.9Z"/></svg></h2>
-      <p>Our newest game.</p>
-      <p>Screens and details are on their way.</p>
-    </div>
+<main>
+  <section id="top" class="world">
+    <h1 class="sr">Sled Dog Games</h1>
+    <p class="sr">Eyes open in the dark. A headlamp comes on: it is a team of sled dogs in front of the words Sled Dog Games, with an empty sled behind them. The lamp fails, and someone is standing on the sled. Scroll on, and there are more eyes than dogs.</p>
+    <p class="cue" aria-hidden="true">Scroll down</p>
   </section>
 
-  <section id="zombies">
-    <div class="wrap two">
-      <figure class="shot">
-        <img src="assets/flamethrower-on-the-streets.gif" width="480" height="270" loading="lazy"
-             alt="First-person view at night in the rain. A flamethrower sets fire to a crowd of zombies walking out of the dark.">
-        <figcaption>Floor five, the Streets. It is always raining and something is always on fire.</figcaption>
-      </figure>
-      <div>
-        <h2 class="withheld" aria-label="Zombie defense game. Title to be announced.">
-          <span class="bars" aria-hidden="true"><i style="width:150px"></i><i style="width:110px"></i><i style="width:130px"></i></span>
-          <span class="stamp" aria-hidden="true">Title to be announced</span>
-        </h2>
-        <p class="lede">We are not saying the name yet. We can tell you how it plays.</p>
-        <p>It is a first-person zombie defense game about one stubborn base and the long climb out. You start in the sewers with a pistol, a hammer and a pile of sticks. Twenty waves later you ride the elevator up a floor, and it all starts again, bigger.</p>
-        <dl class="facts">
-          <dt>Genre</dt><dd>First-person zombie defense with base building</dd>
-          <dt>Players</dt><dd>Solo, or 2 to 4 in co-op</dd>
-          <dt>Platform</dt><dd>Windows PC</dd>
-          <dt>Release</dt><dd>To be announced</dd>
-        </dl>        <a class="btn" href="zombies.html">How it plays</a>
+  <section id="zombies" class="world dread">
+    <div class="beat"><div class="low"><h2>They come in&nbsp;waves.</h2></div></div>
+    <div class="beat"><div class="low">
+      <p class="tell">You start in the sewers with a pistol, a hammer and a pile of sticks. Build a base out of whatever you can find, and hold it for twenty waves. Then the elevator takes you up a floor, and you do it again.</p>
+    </div></div>
+    <div class="beat long"><div class="split">
+      <ol class="floors" reversed aria-label="The five floors, top to bottom">
+        <li>The Streets</li><li>Building Basements</li><li>Subway Tunnels</li><li>Storm Drains</li><li>The Sewers</li>
+      </ol>
+      <div class="facts">
+        <p>First person, for one player or up to four in co-op. Windows. We have not announced its name or release date yet.</p>
+        <a class="go" href="zombies.html">How it plays</a>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <section id="keyfall">
-    <div class="wrap two less">
-      <div>
-        <h2 class="name">KeyFall</h2>
-        <p class="lede">A piano game. The notes come down a 3D highway and you play them as they land.</p>
-        <p>Watch a song, learn it at your own pace, then perform it for a grade. Play on a MIDI piano, your computer keyboard or with the mouse. It comes with about 60 classical pieces, each in four levels, from Twinkle, Twinkle to the Hungarian Rhapsody.</p>
-        <dl class="facts">
-          <dt>Genre</dt><dd>Piano and rhythm</dd>
-          <dt>Platform</dt><dd>Windows PC</dd>
-          <dt>Release</dt><dd>Out now, free to download</dd>
-        </dl>
-        <a class="btn" href="https://github.com/Royalkiller2222/KeyFall/releases">Download KeyFall</a><a class="also" href="https://github.com/Royalkiller2222/KeyFall">See the code</a>
+  <section id="rise" class="world" aria-hidden="true"></section>
+
+  <section id="inward" class="world deep">
+    <div class="beat"><div class="title">
+      <h2 aria-label="Inward"><svg viewBox="-3 -4 872 108" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5">
+        <path d="M2.750 0V100"/>
+        <path d="M112 100V0"/><path d="M110.400 0L191.600 100"/><path d="M190 100V0"/>
+        <path d="M281 0L307 100"/><path d="M305.500 100L333 12"/><path d="M331 12L358.500 100"/><path d="M357 100L383 0"/>
+        <path d="M454 100L495.500 0"/><path d="M493.500 0L535 100"/><path d="M470 66H519"/>
+        <path d="M619 100V0"/><path d="M619 2.750H659C696 2.750 696 52 659 52H619"/><path d="M657 52L695 100"/>
+        <path d="M786 100V0"/><path d="M786 2.750H816C882 2.750 882 97.250 816 97.250H786"/>
+      </g></svg></h2>
+    </div></div>
+    <div class="beat long"><div class="low">
+      <p class="tell">Our newest game.</p>
+    </div></div>
+  </section>
+
+  <section id="jump" class="world" aria-hidden="true"></section>
+
+  <section id="keyfall" class="world notes">
+    <div class="beat"><div><h2 class="sr">KeyFall</h2></div></div>
+    <div class="beat long"><div class="low">
+      <div class="panel">
+        <p class="tell">KeyFall is a piano game. Notes come down a 3D highway and you play them as they land.</p>
+        <p>Watch a song, learn it at your own pace, then perform it for a grade. Use a MIDI piano, your computer keyboard or the mouse. About 60 classical pieces come with it, in four levels each, from Twinkle, Twinkle to the Hungarian Rhapsody.</p>
+        <p class="get"><a class="go" href="https://github.com/Royalkiller2222/KeyFall/releases">Download it free for Windows</a> <a href="https://github.com/Royalkiller2222/KeyFall">See the code</a></p>
       </div>
-      <figure class="shot">
-        <video src="assets/keyfall-rondo-alla-turca.mp4" poster="assets/keyfall-rondo-alla-turca.jpg" width="960" height="540" autoplay muted loop playsinline
-               aria-label="KeyFall playing a song by itself. Pink and cyan notes slide down a 3D highway and burst as they hit the piano keys."></video>
-        <figcaption>Mozart, Rondo alla Turca, on Extreme. The game is playing it here. We cannot.</figcaption>
-      </figure>
-    </div>
+    </div></div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>&copy; 2026 Sled Dog Games</p>
-    <p>Zombie footage is from a build in development. Things will change. <a href="zombies.html#credits">Credits for the footage</a></p>
-  </div>
+  <p>&copy; 2027 Sled Dog Games</p>
+  <p>The zombie game and Inward are still in development, so what you see here can change. <a href="zombies.html#credits">Credits for the zombie footage</a></p>
 </footer>
 
-<script type="module">
-import { mount } from './splash/eyeshine.js';
-const box = document.getElementById('splash');
-mount(box, { button: document.getElementById('hear'), sound: 'assets/eyeshine.mp3' })
-  .then((show) => { window.eyeshine = show; }, (e) => { console.warn('Showing the still instead.', e); box.classList.add('still'); });
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) for (const v of document.querySelectorAll('video')) { v.autoplay = false; v.controls = true; v.pause(); }
-</script>
-<script src="sky.js"></script>
+<script type="module" src="page/main.js"></script>
 </body>
 </html>

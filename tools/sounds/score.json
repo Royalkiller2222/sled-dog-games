@@ -1,0 +1,344 @@
+{
+ "louder": 5.5,
+ "ride": {
+  "wind": [
+   [
+    0,
+    0
+   ],
+   [
+    1.55,
+    0
+   ],
+   [
+    1.75,
+    -3
+   ],
+   [
+    3.6,
+    -3
+   ],
+   [
+    3.95,
+    -4
+   ],
+   [
+    4.02,
+    -20
+   ],
+   [
+    4.9,
+    -14
+   ],
+   [
+    6.4,
+    0
+   ],
+   [
+    7.2,
+    2
+   ],
+   [
+    8.6,
+    1
+   ]
+  ]
+ },
+ "put": [
+  {
+   "part": "wind",
+   "name": "wind",
+   "at": 0,
+   "cut": [
+    0,
+    8.6
+   ],
+   "level": -28,
+   "fade": [
+    0.5,
+    0.3
+   ],
+   "lo": 55,
+   "why": "the night"
+  },
+  {
+   "part": "wind",
+   "name": "wind-church",
+   "at": 0,
+   "cut": [
+    0,
+    8.6
+   ],
+   "level": -35,
+   "fade": [
+    0.8,
+    0.3
+   ],
+   "lo": 260,
+   "hi": 5000,
+   "why": "the whistle in it"
+  },
+  {
+   "part": "dogs",
+   "name": "panting",
+   "at": 0.12,
+   "cut": [
+    12.9,
+    16.46
+   ],
+   "level": -26,
+   "pan": 0.32,
+   "fade": [
+    1.0,
+    0.08
+   ],
+   "lo": 230,
+   "width": 0.5,
+   "why": "the black dog, panting until the lamp starts to go"
+  },
+  {
+   "part": "dogs",
+   "name": "panting",
+   "at": 1.74,
+   "cut": [
+    1.55,
+    3.45
+   ],
+   "level": -32,
+   "pan": -0.4,
+   "fade": [
+    0.25,
+    0.12
+   ],
+   "lo": 230,
+   "width": 0.4,
+   "speed": 0.9,
+   "why": "the red one joins in once it can see"
+  },
+  {
+   "part": "dogs",
+   "name": "breath",
+   "at": 1.9,
+   "cut": [
+    0,
+    1.2
+   ],
+   "level": -35,
+   "pan": -0.55,
+   "fade": [
+    0.05,
+    0.4
+   ],
+   "lo": 300,
+   "why": "the lead dog breathes out"
+  },
+  {
+   "part": "dogs",
+   "name": "whine",
+   "at": 2.4,
+   "cut": [
+    0.42,
+    1.22
+   ],
+   "level": -32,
+   "pan": -0.22,
+   "fade": [
+    0.1,
+    0.18
+   ],
+   "lo": 200,
+   "speed": 1.1,
+   "why": "the yawn"
+  },
+  {
+   "part": "dogs",
+   "name": "boots-b",
+   "at": 1.96,
+   "cut": [
+    0.28,
+    0.72
+   ],
+   "peak": -20,
+   "pan": -0.35,
+   "fade": [
+    0.04,
+    0.1
+   ],
+   "lo": 300,
+   "why": "harness and feet shifting in the snow"
+  },
+  {
+   "part": "dogs",
+   "name": "boots-a",
+   "at": 2.92,
+   "cut": [
+    0.32,
+    0.78
+   ],
+   "peak": -21,
+   "pan": 0.35,
+   "fade": [
+    0.04,
+    0.1
+   ],
+   "lo": 300,
+   "why": "harness and feet shifting in the snow"
+  },
+  {
+   "part": "lamp",
+   "name": "lamp",
+   "at": 1.315,
+   "cut": [
+    0,
+    1.2
+   ],
+   "peak": -6.5,
+   "pan": 0.1,
+   "fade": [
+    0.01,
+    0.35
+   ],
+   "lo": 120,
+   "why": "the headlamp: press, click, and the bulb catching"
+  },
+  {
+   "part": "lamp",
+   "name": "lamp",
+   "at": 3.5,
+   "cut": [
+    0.05,
+    0.2
+   ],
+   "peak": -14,
+   "pan": 0.1,
+   "fade": [
+    0.01,
+    0.03
+   ],
+   "lo": 200,
+   "why": "the bulb failing"
+  },
+  {
+   "part": "lamp",
+   "name": "lamp",
+   "at": 3.57,
+   "cut": [
+    0.2,
+    0.5
+   ],
+   "peak": -16,
+   "pan": 0.1,
+   "fade": [
+    0.01,
+    0.1
+   ],
+   "lo": 200,
+   "why": "the bulb failing"
+  },
+  {
+   "part": "lamp",
+   "name": "switch",
+   "at": 3.635,
+   "cut": [
+    0,
+    1
+   ],
+   "peak": -5,
+   "pan": 0.1,
+   "fade": [
+    0.01,
+    0.3
+   ],
+   "lo": 90,
+   "why": "and it is gone"
+  },
+  {
+   "part": "low",
+   "name": "bass-drum",
+   "at": 2.605,
+   "cut": [
+    0,
+    3.24
+   ],
+   "peak": -2.0,
+   "fade": [
+    0.02,
+    1.5
+   ],
+   "lo": 28,
+   "why": "an orchestral bass drum rolls up under the last second of light. Its biggest hit is the flash that shows him"
+  },
+  {
+   "part": "sled",
+   "name": "boots-a",
+   "at": 4.18,
+   "cut": [
+    0.28,
+    0.86
+   ],
+   "peak": -12,
+   "pan": 0.03,
+   "fade": [
+    0.04,
+    0.14
+   ],
+   "speed": 0.86,
+   "lo": 60,
+   "why": "a boot, on snow"
+  },
+  {
+   "part": "sled",
+   "name": "wood-strain",
+   "at": 4.62,
+   "cut": [
+    0.25,
+    1.3
+   ],
+   "level": -27,
+   "pan": 0.02,
+   "fade": [
+    0.1,
+    0.3
+   ],
+   "lo": 90,
+   "hi": 7000,
+   "speed": 0.9,
+   "why": "the sled takes his weight"
+  },
+  {
+   "part": "sled",
+   "name": "wood-knock",
+   "at": 7.02,
+   "cut": [
+    0.2,
+    0.9
+   ],
+   "level": -37,
+   "pan": 0.05,
+   "fade": [
+    0.05,
+    0.25
+   ],
+   "lo": 120,
+   "hi": 6000,
+   "why": "he shifts"
+  },
+  {
+   "part": "dogs",
+   "name": "whine",
+   "at": 5.72,
+   "cut": [
+    7.28,
+    8.22
+   ],
+   "level": -28,
+   "pan": 0.22,
+   "fade": [
+    0.06,
+    0.2
+   ],
+   "lo": 250,
+   "why": "somebody at the back does not like this"
+  }
+ ]
+}

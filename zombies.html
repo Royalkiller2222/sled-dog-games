@@ -2,146 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The zombie game, how it plays | Sled Dog Games</title>
-<meta name="description" content="How our first-person co-op zombie defense game plays: build the base, hold the line, climb out.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the zombie game plays | Sled Dog Games</title>
+<meta name="description" content="How our first-person co-op zombie game plays: build the base, hold it for twenty waves, and climb five floors to the street.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The zombie game, how it plays | Sled Dog Games">
-<meta property="og:description" content="How our first-person co-op zombie defense game plays: build the base, hold the line, climb out.">
+<meta property="og:title" content="How the zombie game plays | Sled Dog Games">
+<meta property="og:description" content="How our first-person co-op zombie game plays: build the base, hold it for twenty waves, and climb five floors to the street.">
 <meta property="og:image" content="https://royalkiller2222.github.io/sled-dog-games/assets/eyeshine-card.png">
-<meta name="theme-color" content="#05070f">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="assets/eyeshine-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<canvas id="sky" aria-hidden="true"></canvas>
+<body class="inside dread">
 
-<header class="wrap top">
-  <a class="brand" href="./">SLED DOG <span>GAMES</span></a>
-  <nav aria-label="Sections">
-    <a href="./">All games</a>
-    <a href="#play">How it plays</a>
-    <a href="#credits">Credits</a>
-  </nav>
+<header class="bar">
+  <a class="brand" href="./">Sled Dog Games</a>
+  <nav aria-label="Pages"><a href="./#zombies">Back to the games</a> <a href="#credits">Credits</a></nav>
 </header>
 
-<main id="top">
-  <section id="play">
-    <div class="wrap">
-      <p class="eyebrow">How it plays</p>
-      <h1 class="title">Build. Hold. Climb.</h1>
-      <p class="lede">Every floor runs the same way, and every wave is bigger than the last one.</p>
+<main>
+  <h1 class="sr">How the zombie game plays</h1>
 
-      <div class="beat">
-        <figure class="shot">
-          <img src="assets/build-wheel.png" width="960" height="540" loading="lazy" style="image-rendering:auto"
-               alt="The build wheel open in first person, a hammer in hand and a flashlight on a plank floor. The wheel offers walls, a doorway, a window, floors, stairs and more.">
-          <figcaption>Hold the build key, pick a piece, put it down. Then hit it until it is better.</figcaption>
-        </figure>
-        <div>
-          <p class="num">01</p>
-          <h3>Build the base</h3>
-          <p>Everything you build goes up as sticks. Swing at wood piles and scrap heaps to gather materials, then hammer each piece up through wood, concrete, scrap metal and steel.</p>
-          <p>Fill the gaps with traps, auto turrets, wall turrets and .50 cal window mounts. String up work lights, because it is dark out there and your flashlight only reaches so far.</p>
-        </div>
-      </div>
-
-      <div class="beat">
-        <figure class="shot">
-          <img src="assets/gunfight-in-the-sewers.gif" width="480" height="270" loading="lazy"
-               alt="First-person view in a dark sewer. A flashlight and gunfire light up zombies as they close in.">
-          <figcaption>Floor one, the Sewers. Wave one is the friendly one.</figcaption>
-        </figure>
-        <div>
-          <p class="num">02</p>
-          <h3>Hold the line</h3>
-          <p>Buy guns off the chalk outlines on the walls. Your weapons earn experience as you use them, and every level deals you three upgrade cards to pick from.</p>
-          <p>The regular dead are the easy part. Bloaters, Stranglers, Pouncers, Bulldozers, Riders, Weepers and Acid Spitters each need a different answer, and there is a boss called the Tank.</p>
-        </div>
-      </div>
-
-      <div class="beat">
-        <figure class="shot">
-          <img src="assets/storm-over-the-streets.gif" width="480" height="270" loading="lazy"
-               alt="First-person view of a park at night in heavy rain. Lightning flashes and shows dark towers behind the trees.">
-          <figcaption>You only see the skyline when the lightning hits.</figcaption>
-        </figure>
-        <div>
-          <p class="num">03</p>
-          <h3>Climb out</h3>
-          <p>Survive twenty waves and the mine-shaft elevator carries you, your gear and your crew up to the next floor. Five floors, bottom to top:</p>
-          <ol class="shaft" reversed>
-            <li class="top-floor"><b>Floor 5</b><span>The Streets</span><small>open park, thunderstorm</small></li>
-            <li><b>Floor 4</b><span>Building Basements</span></li>
-            <li><b>Floor 3</b><span>Subway Tunnels</span></li>
-            <li><b>Floor 2</b><span>Storm Drains</span></li>
-            <li><b>Floor 1</b><span>The Sewers</span><small>you start here</small></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="more">
-        <div>
-          <h3>Twenty classes</h3>
-          <p>Each one has its own melee weapon and perk. Be the Handyman, the Exterminator, the Field Medic, the Rat King, the Demolitionist, the Necromancer, or one of fourteen others.</p>
-        </div>
-        <div>
-          <h3>A crew of your own</h3>
-          <p>Rescue survivors, hire bodyguards, and give them orders from a command wheel.</p>
-        </div>
-        <div>
-          <h3>The Ratrunner</h3>
-          <p>A heavy three-seat buggy. One of you drives, one works the rear turret, one shoots from the passenger seat. It has its own garage for paint, parts and more turrets.</p>
-        </div>
-        <div>
-          <h3>Research and forge</h3>
-          <p>A research web of 48 upgrades, a smelter for your scrap, and a Sludge Forge that does strange things to your weapons.</p>
-        </div>
-        <div>
-          <h3>Drops</h3>
-          <p>Nuke, Insta-Kill, Max Ammo, Double Points and Carpenter, usually right when you need them.</p>
-        </div>
-        <div>
-          <h3>Stakes, your call</h3>
-          <p>Permadeath for the brave, a forgiving Baby Mode for everyone else, and an optional low-res dithered look for anyone who misses 1998.</p>
-        </div>
-      </div>
+  <section class="reel">
+    <img src="assets/build-wheel.png" width="960" height="540" alt="The build wheel open in first person, a hammer in hand and a flashlight on a plank floor. The wheel offers walls, a doorway, a window, floors, stairs and more.">
+    <div>
+      <h2>Build</h2>
+      <p>Everything you build goes up as sticks. Swing at wood piles and scrap heaps to gather materials, then hammer each piece up through wood, concrete, scrap metal and steel.</p>
+      <p>Fill the gaps with traps, auto turrets, wall turrets and .50 cal window mounts. String up work lights, because it is dark out there and your flashlight only reaches so far.</p>
     </div>
   </section>
 
-  <section id="credits">
-    <div class="wrap">
-      <p class="eyebrow">Credits</p>
-      <h2>Third-party art in the footage</h2>
-      <p>The game uses some models, animations and fonts made by other people. Thank you to all of them.</p>
-      <details>
-        <summary>Show the full list</summary>
-        <ul>
-          <li>Pistol: based on <a href="https://sketchfab.com/3d-models/makarov-pm-fps-animations-d02ebd58e3cf44acb7af73e3f156be28">"Makarov PM FPS animations"</a> by <a href="https://sketchfab.com/ccransh">Cransh</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, unused clips removed.</li>
-          <li>SMG: based on <a href="https://sketchfab.com/3d-models/saiga-9mm-fps-animation-16a51fb94d014102b61a20fafd15f18d">"Saiga-9mm FPS Animation"</a> by <a href="https://sketchfab.com/Alexander_Ovelar">BURNER</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
-          <li>Minigun: based on <a href="https://sketchfab.com/3d-models/minigun-m-134-first-person-animations-be0238198a6742faaac6055dd24ef90e">"Minigun M-134 | First Person Animations"</a> by <a href="https://sketchfab.com/1Matzh">1Matzh</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, unused clips removed.</li>
-          <li>Assault rifle: based on <a href="https://sketchfab.com/3d-models/steyr-aug-a1-assault-rifle-animated-1fe58051b9a24d18881623c60876e550">"Steyr Aug A1 Assault Rifle - Animated"</a> by <a href="https://sketchfab.com/user77">user77</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
-          <li>Marksman rifle: based on <a href="https://sketchfab.com/3d-models/sniper-animated-b48999a250b2433da59f705c371a49b2">"sniper animated"</a> by <a href="https://sketchfab.com/bumstrum">DJMaesen</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
-          <li>LMG: based on <a href="https://sketchfab.com/3d-models/lmg-animated-50d67a9e586148a49c086fe3127e7abb">"LMG animated"</a> by <a href="https://sketchfab.com/bumstrum">DJMaesen</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
-          <li>Grenade launcher: based on <a href="https://sketchfab.com/3d-models/grenadelauncher-animated-f05bbd6934c84c1eac6053e0513e3b16">"Grenadelauncher animated"</a> by <a href="https://sketchfab.com/bumstrum">DJMaesen</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
-          <li>Shotgun: based on <a href="https://sketchfab.com/3d-models/animated-shotgun-e048ba220f9e49c29a3e808cddc22a0a">"Animated Shotgun"</a> by <a href="https://sketchfab.com/teenjust500">JUST</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, the gun's parts rescaled to match the arms, unused clips and a crosshair removed.</li>
-          <li>Flamethrower: based on <a href="https://sketchfab.com/3d-models/flamethrower-animated-642643c436914386b7f4c662246a9cd9">"flamethrower Animated"</a> by <a href="https://sketchfab.com/bumstrum">DJMaesen</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its reload cut out of its single clip, reframed.</li>
-          <li>Basic zombies: the "Free Zombies" pack, v0.98.</li>
-          <li>Special zombies, the boss and the player body: characters and animations from <a href="https://www.mixamo.com">Adobe Mixamo</a>.</li>
-          <li>Fonts, in the game and on this page: Barlow Condensed (Copyright 2017 The Barlow Project Authors, <a href="assets/fonts/OFL-BarlowCondensed.txt">SIL Open Font License 1.1</a>), Saira Stencil One (Copyright 2019 The Saira Stencil Project Authors, <a href="assets/fonts/OFL-SairaStencilOne.txt">SIL Open Font License 1.1</a>) and Special Elite (Copyright 2010 Astigmatic, <a href="assets/fonts/LICENSE-SpecialElite.txt">Apache License 2.0</a>).</li>
-        </ul>
-      </details>
+  <section class="reel">
+    <video src="assets/clips/sewers.mp4" width="480" height="270" autoplay muted loop playsinline aria-label="First-person view in a dark sewer. A flashlight and gunfire light up zombies as they close in."></video>
+    <div>
+      <h2>Hold</h2>
+      <p>Buy guns off the chalk outlines on the walls. Your weapons earn experience as you use them, and every level deals you three upgrade cards to pick from.</p>
+      <p>The regular dead are the easy part. Bloaters, Stranglers, Pouncers, Bulldozers, Riders, Weepers and Acid Spitters each need a different answer, and there is a boss called the Tank.</p>
     </div>
+  </section>
+
+  <section class="reel">
+    <video src="assets/clips/storm.mp4" width="480" height="270" autoplay muted loop playsinline aria-label="First-person view of a park at night in heavy rain. Lightning flashes and shows dark towers behind the trees."></video>
+    <div>
+      <h2>Climb</h2>
+      <p>Survive twenty waves and the mine-shaft elevator carries you, your gear and your crew up to the next floor. There are five: the Sewers, the Storm Drains, the Subway Tunnels, the Building Basements and, if you get that far, the Streets.</p>
+    </div>
+  </section>
+
+  <section class="rest">
+    <dl>
+      <div><dt>Twenty classes</dt><dd>Each one has its own melee weapon and perk. Be the Handyman, the Exterminator, the Field Medic, the Rat King, the Demolitionist, the Necromancer, or one of fourteen others.</dd></div>
+      <div><dt>A crew of your own</dt><dd>Rescue survivors, hire bodyguards, and give them orders from a command wheel.</dd></div>
+      <div><dt>The Ratrunner</dt><dd>A heavy three-seat buggy. One of you drives, one works the rear turret, one shoots from the passenger seat. It has its own garage for paint, parts and more turrets.</dd></div>
+      <div><dt>Research and forge</dt><dd>A research web of 48 upgrades, a smelter for your scrap, and a Sludge Forge that does strange things to your weapons.</dd></div>
+      <div><dt>Drops</dt><dd>Nuke, Insta-Kill, Max Ammo, Double Points and Carpenter, usually right when you need them.</dd></div>
+      <div><dt>Your stakes</dt><dd>Permadeath for the brave, a forgiving Baby Mode for everyone else, and an optional low-res dithered look for anyone who misses 1998.</dd></div>
+    </dl>
+  </section>
+
+  <section class="rest" id="credits">
+    <h2>Credits</h2>
+    <p>The game uses some models, animations and fonts made by other people. Thank you to all of them.</p>
+    <ul>
+      <li>Pistol: based on <a href="https://sketchfab.com/3d-models/makarov-pm-fps-animations-d02ebd58e3cf44acb7af73e3f156be28">"Makarov PM FPS animations"</a> by <a href="https://sketchfab.com/ccransh">Cransh</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, unused clips removed.</li>
+      <li>SMG: based on <a href="https://sketchfab.com/3d-models/saiga-9mm-fps-animation-16a51fb94d014102b61a20fafd15f18d">"Saiga-9mm FPS Animation"</a> by <a href="https://sketchfab.com/Alexander_Ovelar">BURNER</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
+      <li>Minigun: based on <a href="https://sketchfab.com/3d-models/minigun-m-134-first-person-animations-be0238198a6742faaac6055dd24ef90e">"Minigun M-134 | First Person Animations"</a> by <a href="https://sketchfab.com/1Matzh">1Matzh</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, unused clips removed.</li>
+      <li>Assault rifle: based on <a href="https://sketchfab.com/3d-models/steyr-aug-a1-assault-rifle-animated-1fe58051b9a24d18881623c60876e550">"Steyr Aug A1 Assault Rifle - Animated"</a> by <a href="https://sketchfab.com/user77">user77</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
+      <li>Marksman rifle: based on <a href="https://sketchfab.com/3d-models/sniper-animated-b48999a250b2433da59f705c371a49b2">"sniper animated"</a> by <a href="https://sketchfab.com/bumstrum">DJMaesen</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
+      <li>LMG: based on <a href="https://sketchfab.com/3d-models/lmg-animated-50d67a9e586148a49c086fe3127e7abb">"LMG animated"</a> by <a href="https://sketchfab.com/bumstrum">DJMaesen</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
+      <li>Grenade launcher: based on <a href="https://sketchfab.com/3d-models/grenadelauncher-animated-f05bbd6934c84c1eac6053e0513e3b16">"Grenadelauncher animated"</a> by <a href="https://sketchfab.com/bumstrum">DJMaesen</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its shot and reload cut out of its single clip, reframed.</li>
+      <li>Shotgun: based on <a href="https://sketchfab.com/3d-models/animated-shotgun-e048ba220f9e49c29a3e808cddc22a0a">"Animated Shotgun"</a> by <a href="https://sketchfab.com/teenjust500">JUST</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, the gun's parts rescaled to match the arms, unused clips and a crosshair removed.</li>
+      <li>Flamethrower: based on <a href="https://sketchfab.com/3d-models/flamethrower-animated-642643c436914386b7f4c662246a9cd9">"flamethrower Animated"</a> by <a href="https://sketchfab.com/bumstrum">DJMaesen</a>, <a href="http://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. Changes: textures shrunk, arms cut to the hands, its reload cut out of its single clip, reframed.</li>
+      <li>Basic zombies: the "Free Zombies" pack, v0.98.</li>
+      <li>Special zombies, the boss and the player body: characters and animations from <a href="https://www.mixamo.com">Adobe Mixamo</a>.</li>
+      <li>Fonts in the game: Barlow Condensed (Copyright 2017 The Barlow Project Authors, <a href="assets/fonts/OFL-BarlowCondensed.txt">SIL Open Font License 1.1</a>), Saira Stencil One (Copyright 2019 The Saira Stencil Project Authors, <a href="assets/fonts/OFL-SairaStencilOne.txt">SIL Open Font License 1.1</a>) and Special Elite (Copyright 2010 Astigmatic, <a href="assets/fonts/LICENSE-SpecialElite.txt">Apache License 2.0</a>).</li>
+    </ul>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>&copy; 2026 Sled Dog Games</p>
-    <p>Footage is from a build in development. Things will change.</p>
-  </div>
+  <p>&copy; 2027 Sled Dog Games</p>
+  <p>Footage is from a build in development. Things will change.</p>
 </footer>
 
-<script src="sky.js"></script>
+<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) for (const v of document.querySelectorAll('video')) { v.autoplay = false; v.controls = true; v.pause(); }</script>
 </body>
 </html>
